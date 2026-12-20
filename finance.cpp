@@ -6,6 +6,396 @@
 
 using namespace std;
 
+
+// Counts how many times this menu is opened
+int financeMenuVisitCount = 0;
+
+
+// =====================================================
+// SIMPLE INTEREST CALCULATOR
+// =====================================================
+void simpleInterestCalculator() {
+
+    cout << "\n============================================\n";
+    cout << "          SIMPLE INTEREST CALCULATOR\n";
+    cout << "============================================\n";
+
+    cout << "Formula: SI = (P x R x T) / 100\n";
+    cout << "Final Amount = P + SI\n";
+
+    double principal, rate, timeYears;
+
+    cout << "\nEnter principal amount (P): ";
+    cin >> principal;
+
+    cout << "Enter annual interest rate (%): ";
+    cin >> rate;
+
+    cout << "Enter time period (years): ";
+    cin >> timeYears;
+
+    if (principal < 0 || rate < 0 || timeYears < 0) {
+
+        cout << "\nError: Principal, rate and time cannot be negative.\n";
+
+        return;
+
+    }
+
+    double simpleInterest = (principal * rate * timeYears) / 100;
+
+    double finalAmount = principal + simpleInterest;
+
+    cout << fixed << setprecision(2);
+
+    cout << "\n--------------------------------------------\n";
+
+    cout << "Original Principal: " << principal << "\n";
+
+    cout << "Simple Interest: " << simpleInterest << "\n";
+
+    cout << "Final Total Amount: " << finalAmount << "\n";
+
+    cout << "Explanation: Simple interest is calculated on the original principal.\n";
+
+    totalCalculations = totalCalculations + 1;
+
+}
+
+
+// =====================================================
+// COMPOUND INTEREST CALCULATOR
+// =====================================================
+void compoundInterestCalculator() {
+
+    cout << "\n============================================\n";
+    cout << "         COMPOUND INTEREST CALCULATOR\n";
+    cout << "============================================\n";
+
+    cout << "Formula: A = P x (1 + R / (100 x n))^(n x T)\n";
+    cout << "Compound Interest = A - P\n";
+
+    double principal, rate, timeYears;
+
+    int compoundsPerYear;
+
+    cout << "\nEnter principal amount (P): ";
+    cin >> principal;
+
+    cout << "Enter annual interest rate (%): ";
+    cin >> rate;
+
+    cout << "Enter time period (years): ";
+    cin >> timeYears;
+
+    cout << "Enter compounding periods per year (1, 4, 12 etc.): ";
+    cin >> compoundsPerYear;
+
+    if (principal < 0 || rate < 0 || timeYears < 0 || compoundsPerYear <= 0) {
+
+        cout << "\nError: Principal, rate and time cannot be negative.\n";
+
+        cout << "Compounding frequency must be greater than zero.\n";
+
+        return;
+
+    }
+
+    double base = 1 + (rate / (100 * compoundsPerYear));
+
+    double exponent = compoundsPerYear * timeYears;
+
+    double finalAmount = principal * pow(base, exponent);
+
+    double compoundInterest = finalAmount - principal;
+
+    cout << fixed << setprecision(2);
+
+    cout << "\n--------------------------------------------\n";
+
+    cout << "Formula: A = P x (1 + R / (100 x n))^(n x T)\n";
+
+    cout << "Original Principal: " << principal << "\n";
+
+    cout << "Compound Interest: " << compoundInterest << "\n";
+
+    cout << "Final Total Amount: " << finalAmount << "\n";
+
+    cout << "Explanation: Interest is added to the principal after each compounding period.\n";
+
+    cout << "Compounding Frequency: " << compoundsPerYear << " times per year.\n";
+
+    totalCalculations = totalCalculations + 1;
+
+}
+
+
+// =====================================================
+// DISCOUNT CALCULATOR
+// =====================================================
+void discountCalculator() {
+
+    cout << "\n============================================\n";
+    cout << "             DISCOUNT CALCULATOR\n";
+    cout << "============================================\n";
+
+    cout << "Formula: Discount = Original Price x (Discount % / 100)\n";
+    cout << "Final Price = Original Price - Discount\n";
+
+    double originalPrice, discountPercent;
+
+    cout << "\nEnter original price: ";
+    cin >> originalPrice;
+
+    cout << "Enter discount percentage (0-100): ";
+    cin >> discountPercent;
+
+    if (originalPrice < 0 || discountPercent < 0 || discountPercent > 100) {
+
+        cout << "\nError: Price must be >= 0 and discount must be between 0 and 100.\n";
+
+        return;
+
+    }
+
+    double discountAmount = originalPrice * (discountPercent / 100);
+
+    double finalPrice = originalPrice - discountAmount;
+
+    cout << fixed << setprecision(2);
+
+    cout << "\n--------------------------------------------\n";
+
+    cout << "Original Price: " << originalPrice << "\n";
+
+    cout << "Discount Percentage: " << discountPercent << " %\n";
+
+    cout << "Discount Amount: " << discountAmount << "\n";
+
+    cout << "Final Price: " << finalPrice << "\n";
+
+    cout << "Explanation: Discount amount is subtracted from the original price.\n";
+
+    totalCalculations = totalCalculations + 1;
+
+}
+
+
+// =====================================================
+// PROFIT AND LOSS CALCULATOR
+// =====================================================
+void profitLossCalculator() {
+
+    cout << "\n============================================\n";
+    cout << "       PROFIT AND LOSS CALCULATOR\n";
+    cout << "============================================\n";
+
+    cout << "Profit % = (Profit / Cost Price) x 100\n";
+    cout << "Loss % = (Loss / Cost Price) x 100\n";
+
+    double costPrice, sellingPrice;
+
+    cout << "\nEnter Cost Price (CP): ";
+    cin >> costPrice;
+
+    cout << "Enter Selling Price (SP): ";
+    cin >> sellingPrice;
+
+    if (costPrice <= 0 || sellingPrice < 0) {
+
+        cout << "\nError: Cost Price must be greater than zero.\n";
+
+        cout << "Selling Price cannot be negative.\n";
+
+        return;
+
+    }
+
+    cout << fixed << setprecision(2);
+
+    cout << "\n--------------------------------------------\n";
+
+    cout << "Cost Price: " << costPrice << "\n";
+
+    cout << "Selling Price: " << sellingPrice << "\n";
+
+    if (sellingPrice > costPrice) {
+
+        double profit = sellingPrice - costPrice;
+
+        double profitPercent = (profit / costPrice) * 100;
+
+        cout << "\nOutcome: PROFIT\n";
+
+        cout << "Profit Amount: " << profit << "\n";
+
+        cout << "Profit Percentage: " << profitPercent << " %\n";
+
+        cout << "Explanation: Selling price is higher than cost price.\n";
+
+    }
+
+    else if (costPrice > sellingPrice) {
+
+        double loss = costPrice - sellingPrice;
+
+        double lossPercent = (loss / costPrice) * 100;
+
+        cout << "\nOutcome: LOSS\n";
+
+        cout << "Loss Amount: " << loss << "\n";
+
+        cout << "Loss Percentage: " << lossPercent << " %\n";
+
+        cout << "Explanation: Cost price is higher than selling price.\n";
+
+    }
+
+    else {
+
+        cout << "\nOutcome: NO PROFIT, NO LOSS\n";
+
+        cout << "Profit/Loss Percentage: 0.00 %\n";
+
+        cout << "Explanation: Selling price equals cost price.\n";
+
+    }
+
+    totalCalculations = totalCalculations + 1;
+
+}
+
+
+// =====================================================
+// FINANCE MAIN MENU
+// =====================================================
+void financeMenu() {
+
+    financeMenuVisitCount = financeMenuVisitCount + 1;
+
+    domainVisits[4] = financeMenuVisitCount;
+
+    int choice = 0;
+
+    while (choice != 5) {
+
+        cout << "\n============================================\n";
+        cout << "          DOMAIN 5: FINANCE & ECONOMICS\n";
+        cout << "============================================\n";
+
+        cout << "Menu Opened: " << financeMenuVisitCount << " time(s)\n";
+
+        cout << "\n--------------------------------------------\n";
+
+        cout << "1. Simple Interest Calculator\n";
+        cout << "2. Compound Interest Calculator\n";
+        cout << "3. Discount Calculator\n";
+        cout << "4. Profit & Loss Percentage Calculator\n";
+        cout << "5. Return to Homepage\n";
+
+        cout << "\n--------------------------------------------\n";
+
+        cout << "Enter your choice (1-5): ";
+        cin >> choice;
+
+        while (choice < 1 || choice > 5) {
+
+            cout << "Invalid choice! Enter 1 to 5: ";
+            cin >> choice;
+
+        }
+
+        switch (choice) {
+
+            case 1: {
+
+                char again = 'y';
+
+                while (again == 'y' || again == 'Y') {
+
+                    simpleInterestCalculator();
+
+                    cout << "\nDo you want another calculation? (y/n): ";
+                    cin >> again;
+
+                }
+
+                break;
+
+            }
+
+            case 2: {
+
+                char again = 'y';
+
+                while (again == 'y' || again == 'Y') {
+
+                    compoundInterestCalculator();
+
+                    cout << "\nDo you want another calculation? (y/n): ";
+                    cin >> again;
+
+                }
+
+                break;
+
+            }
+
+            case 3: {
+
+                char again = 'y';
+
+                while (again == 'y' || again == 'Y') {
+
+                    discountCalculator();
+
+                    cout << "\nDo you want another calculation? (y/n): ";
+                    cin >> again;
+
+                }
+
+                break;
+
+            }
+
+            case 4: {
+
+                char again = 'y';
+
+                while (again == 'y' || again == 'Y') {
+
+                    profitLossCalculator();
+
+                    cout << "\nDo you want another calculation? (y/n): ";
+                    cin >> again;
+
+                }
+
+                break;
+
+            }
+
+            case 5: {
+
+                cout << "\nReturning to NEXUS Homepage...\n";
+
+                break;
+
+            }
+
+        }
+
+    }
+
+}
+/*#include <iostream>
+#include <iomanip>
+#include <cmath>
+#include "common.h"
+#include "finance.h"
+
+using namespace std;
+
 void simpleInterestCalculator() {
     printHeader("SIMPLE INTEREST CALCULATOR");
     cout << "Formula: SI = (P x R x T) / 100\n";
@@ -180,3 +570,4 @@ void financeMenu() {
         }
     } while (choice != 5);
 }
+*/
